@@ -27,7 +27,7 @@ from rogallo.data import (
 from rogallo.data.configuration._io import save_configuration_from
 from rogallo.data.configuration.general import GeneralConfiguration, save_general
 from rogallo.data.configuration.themes import themes_dir
-from rogallo.data.configuration.toolbar import ToolbarConfiguration
+from rogallo.data.configuration.toolbar import ToolbarConfiguration, load_toolbar
 from rogallo.data.state.ui import UIState
 from rogallo.rogallo import Rogallo
 
@@ -135,6 +135,7 @@ def make_app(
     save_general(general)
     save_homepage("gemini://localhost/")
     save_configuration_from("toolbar", toolbar or ToolbarConfiguration())
+    load_toolbar.cache_clear()
     if with_fake_history:
         fake_history()
     else:
