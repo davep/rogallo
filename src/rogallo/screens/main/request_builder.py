@@ -56,53 +56,55 @@ def build_request(
     set_last_input: LastInputSetter,
     get_last_input: LastInputGetter,
 ) -> Awaitable[None] | None:
-    if isinstance(message.location, FingerURI):
-        return handle_finger_request(
-            request=message,
-            client=clients.finger,
-            owner=owner,
-            cache=cache,
-        )
-    if isinstance(message.location, GeminiURI):
-        return handle_gemini_request(
-            request=message,
-            client=clients.gemini,
-            owner=owner,
-            cache=cache,
-            set_last_input=set_last_input,
-            get_last_input=get_last_input,
-        )
-    if isinstance(message.location, GopherURI):
-        return handle_gopher_request(
-            request=message,
-            client=clients.gopher,
-            owner=owner,
-            cache=cache,
-            current_document=current_document,
-        )
-    if isinstance(message.location, SpartanURI):
-        return handle_spartan_request(
-            request=message,
-            client=clients.spartan,
-            owner=owner,
-            cache=cache,
-        )
-    if isinstance(message.location, NexURI):
-        return handle_nex_request(
-            request=message,
-            client=clients.nex,
-            owner=owner,
-            cache=cache,
-        )
-    if isinstance(message.location, TitanURI):
-        return handle_titan_request(
-            request=message,
-            client=clients.gemini,
-            owner=owner,
-            set_last_input=set_last_input,
-            get_last_input=get_last_input,
-        )
-    return None
+    match message.location:
+        case FingerURI():
+            return handle_finger_request(
+                request=message,
+                client=clients.finger,
+                owner=owner,
+                cache=cache,
+            )
+        case GeminiURI():
+            return handle_gemini_request(
+                request=message,
+                client=clients.gemini,
+                owner=owner,
+                cache=cache,
+                set_last_input=set_last_input,
+                get_last_input=get_last_input,
+            )
+        case GopherURI():
+            return handle_gopher_request(
+                request=message,
+                client=clients.gopher,
+                owner=owner,
+                cache=cache,
+                current_document=current_document,
+            )
+        case SpartanURI():
+            return handle_spartan_request(
+                request=message,
+                client=clients.spartan,
+                owner=owner,
+                cache=cache,
+            )
+        case NexURI():
+            return handle_nex_request(
+                request=message,
+                client=clients.nex,
+                owner=owner,
+                cache=cache,
+            )
+        case TitanURI():
+            return handle_titan_request(
+                request=message,
+                client=clients.gemini,
+                owner=owner,
+                set_last_input=set_last_input,
+                get_last_input=get_last_input,
+            )
+        case _:
+            return None
 
 
 ### request_builder.py ends here
