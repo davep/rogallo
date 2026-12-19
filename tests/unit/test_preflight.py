@@ -154,10 +154,24 @@ def test_make_location(
 
 
 ##############################################################################
-def test_uri_checker_exception() -> None:
+@mark.parametrize(
+    "uri",
+    [
+        "//example.com",
+        "about:blank",
+        "data:text/plain;base64,SGVsbG8sIFdvcmxkIQ==",
+        "ftp://example.com",
+        "http://example.com",
+        "https://example.com",
+        "mailto:name@example.com",
+        "news://example.com",
+        "steam://openurl/example.com",
+    ],
+)
+def test_uri_checker_exception(uri: str) -> None:
     """Test that make_location raises ValueError for unknown URIs."""
     with raises(ValueError):
-        make_location("https://example.com")
+        make_location(uri)
 
 
 ### test_preflight.py ends here
