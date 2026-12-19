@@ -93,10 +93,15 @@ def test_path_from_uri_file(uri: str, result: Path) -> None:
 @mark.parametrize(
     "uri",
     [
-        ("http://example.com"),
-        ("gemini://example.com"),
-        ("ftp://example.com"),
-        ("//example.com"),
+        "//example.com",
+        "about:blank",
+        "data:text/plain;base64,SGVsbG8sIFdvcmxkIQ==",
+        "ftp://example.com",
+        "http://example.com",
+        "https://example.com",
+        "mailto:name@example.com",
+        "news://example.com",
+        "steam://openurl/example.com",
     ],
 )
 def test_path_from_uri_invalid(uri: str) -> None:
